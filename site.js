@@ -112,10 +112,10 @@ const translations = {
 const selector = document.getElementById('language');
 const supported = ['en', 'bn', 'es', 'zh-CN'];
 const notifyMessages = {
-  en: {sending: 'Sending…', success: 'Thanks! You are on the opening updates list.', error: 'We could not save your signup. Please try again.'},
-  bn: {sending: 'পাঠানো হচ্ছে…', success: 'ধন্যবাদ! আপনি খোলার খবরের তালিকায় আছেন।', error: 'নাম সংরক্ষণ করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।'},
-  es: {sending: 'Enviando…', success: '¡Gracias! Ya estás en la lista de novedades de apertura.', error: 'No pudimos guardar tu suscripción. Inténtalo de nuevo.'},
-  'zh-CN': {sending: '正在发送…', success: '谢谢！你已加入开业消息订阅名单。', error: '无法保存订阅，请重试。'}
+  en: {sending: 'Sending…', success: 'Thanks! You are on the opening updates list.', error: 'We could not confirm your signup. Please try again later.'},
+  bn: {sending: 'পাঠানো হচ্ছে…', success: 'ধন্যবাদ! আপনি খোলার খবরের তালিকায় আছেন।', error: 'আপনার নিবন্ধন নিশ্চিত করা যায়নি। অনুগ্রহ করে পরে আবার চেষ্টা করুন।'},
+  es: {sending: 'Enviando…', success: '¡Gracias! Ya estás en la lista de novedades de apertura.', error: 'No pudimos confirmar tu suscripción. Inténtalo de nuevo más tarde.'},
+  'zh-CN': {sending: '正在发送…', success: '谢谢！你已加入开业消息订阅名单。', error: '无法确认你的订阅，请稍后重试。'}
 };
 const notifyForm = document.getElementById('notify-form');
 const notifyStatus = document.getElementById('notify-status');
@@ -175,11 +175,15 @@ notifyForm.addEventListener('submit', async event => {
   notifyButton.disabled = true;
   notifyButton.textContent = notifyMessages[selector.value].sending;
   showNotifyState('');
+  const delivery = new AbortController();
+  // Give the relay's 10-second webhook deadline time to return to the browser.
+  const timeout = setTimeout(() => delivery.abort(), 15000);
   try {
     const response = await fetch('/api/lead', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({email: document.getElementById('pl-email').value.trim()})
+      body: JSON.stringify({email: document.getElementById('pl-email').value.trim()}),
+      signal: delivery.signal
     });
     if (!response.ok) throw new Error('DELIVERY_FAILED');
     notifyForm.reset();
@@ -187,6 +191,7 @@ notifyForm.addEventListener('submit', async event => {
   } catch {
     showNotifyState('error');
   } finally {
+    clearTimeout(timeout);
     notifyButton.disabled = false;
     notifyButton.textContent = selector.value === 'en' ? setLanguage.english.emailUs : translations[selector.value].emailUs;
   }

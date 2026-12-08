@@ -66,7 +66,7 @@ h2{font-size:clamp(2.7rem,4vw,4.2rem);margin:0 0 16px}
 .notify-fields button{border:0;cursor:pointer;white-space:nowrap}
 .notify-fields button:disabled{opacity:.65;cursor:wait;transform:none}
 .contact .notify-consent,.contact .notify-status{margin:10px 0 0;color:#d9e4d8;font-size:12px;line-height:1.5}
-.contact .notify-status:empty{display:none}
+.contact .notify-status:empty{margin-top:0}
 footer{background:#10221c;color:#e9eee6}
 .footer-inner{display:flex;align-items:center;gap:30px;padding-top:27px;padding-bottom:27px;font-size:13px}
 .footer-inner>span{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px}
