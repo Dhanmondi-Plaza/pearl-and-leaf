@@ -44,11 +44,23 @@ h2{font-size:clamp(2.7rem,4vw,4.2rem);margin:0 0 16px}
 .vision{background:#e9ede5}
 .section-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px}
 .section-lead,.progress-copy p{max-width:550px;font-size:16px;line-height:1.75;margin:0;color:var(--muted)}
+.drink-story-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px clamp(28px,5vw,65px);align-items:center}
+.drink-story-intro{grid-column:1/-1}
+.drink-story{margin:0}
+.drink-story-image{aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:#d8d3db}
+.drink-story-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% center;transform:scale(1.27);transform-origin:67% center}
+.drink-story figcaption{margin-top:9px;color:var(--muted);font-size:12px}
+@media(prefers-reduced-motion:no-preference){
+  @supports(animation-timeline:view()){
+    .drink-story-image{view-timeline-name:--drink-detail}
+    .drink-story-image img{animation:approach-drink linear both;animation-timeline:--drink-detail;animation-range:entry 0% cover 62%}
+    @keyframes approach-drink{from{transform:scale(1.03)}to{transform:scale(1.43)}}
+  }
+}
 .offer-list{list-style:none;margin:0;padding:0}
-.offer-list li{display:flex;gap:22px;align-items:center;border-bottom:1px solid #b8c8b8;padding:17px 0;font-size:18px}
+.offer-list li{border-bottom:1px solid #b8c8b8;padding:17px 0;font:600 clamp(24px,3vw,40px)/1.15 "Cormorant Garamond",Georgia,serif}
 .offer-list li:first-child{border-top:1px solid #b8c8b8}
-.offer-list span{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;color:var(--green-2)}
-.offer-list strong{font-weight:500}
+html[lang=bn] .offer-list li{font-family:"Noto Sans Bengali",sans-serif}
 .progress{background:var(--white)}
 .progress-copy p+p{margin-top:16px}
 .progress-copy .muted{font-size:14px}
@@ -105,7 +117,8 @@ html[lang=bn] h2{font-size:clamp(2rem,3vw,3rem)}
   .hero-image img{height:310px}
   .section{padding:46px 0}
   .section-grid{grid-template-columns:1fr;gap:20px}
-  .offer-list li{padding:14px 0;font-size:16px}
+  .drink-story-layout{grid-template-columns:1fr;gap:24px}
+  .offer-list li{padding:14px 0}
   .contact{padding:45px 0}
   .contact-inner{display:block}
   .notify-form{margin-top:23px}
