@@ -96,7 +96,7 @@
           <h2 id="contact-title" data-i18n="stayTitle">Curious about what's coming?</h2>
           <p data-i18n="stayBody">Sign up for email updates as Pearl & Leaf takes shape in Jamaica, Queens.</p>
         </div>
-        <form class="notify-form" id="notify-form">
+        <form method="post" action="/api/lead" class="notify-form" id="notify-form">
           <label for="pl-email" data-i18n="emailLabel">Email address</label>
           <div class="notify-fields">
             <input id="pl-email" name="email" type="email" autocomplete="email" maxlength="254" required>
@@ -104,7 +104,7 @@
           </div>
           <p class="notify-consent" data-i18n="notifyConsent">By selecting Notify me, you agree to receive Pearl & Leaf opening emails. Unsubscribe anytime.</p>
           <p class="notify-status" id="notify-status" role="status" aria-live="polite"></p>
-        </form>
+        <p class="small"><a href="https://www.dhanmondiplaza.com/privacy">How we use your information</a></p></form>
       </div>
     </section>
   </main>
