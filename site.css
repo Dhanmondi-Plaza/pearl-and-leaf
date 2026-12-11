@@ -119,3 +119,5 @@ html[lang=bn] h1,html[lang=bn] h2{font-family:"Noto Sans Bengali",sans-serif;let
   .hero-image img{height:260px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover{transform:none}}
+
+.brand-logo img,.plaza-logo-frame img{position:static;width:100%;height:100%;object-fit:contain}
