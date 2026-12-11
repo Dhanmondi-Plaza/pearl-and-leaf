@@ -1,5 +1,6 @@
 const translations = {
   bn: {
+    formPrivacy: "আপনার তথ্য কীভাবে ব্যবহার করি",
     skip: 'মূল বিষয়বস্তুতে যান',
     parent: 'DM Plaza-র অংশ · More Together',
     visit: 'DM Plaza দেখুন ↗',
@@ -36,6 +37,7 @@ const translations = {
     footerContact: 'যোগাযোগ'
   },
   es: {
+    formPrivacy: "Cómo usamos tus datos",
     skip: 'Ir al contenido',
     parent: 'Parte de DM Plaza · More Together',
     visit: 'Visita DM Plaza ↗',
@@ -72,6 +74,7 @@ const translations = {
     footerContact: 'Contacto'
   },
   'zh-CN': {
+    formPrivacy: "我们如何使用您的信息",
     skip: '跳至主要内容',
     parent: 'DM Plaza 旗下 · More Together',
     visit: '访问 DM Plaza ↗',
@@ -185,7 +188,8 @@ notifyForm.addEventListener('submit', async event => {
       body: JSON.stringify({email: document.getElementById('pl-email').value.trim()}),
       signal: delivery.signal
     });
-    if (!response.ok) throw new Error('DELIVERY_FAILED');
+    if (!response.ok || (await response.json()).ok !== true) throw new Error('DELIVERY_FAILED');
+    window.gtag?.('event','opening_signup_complete',{brand:'pearl-and-leaf'});
     notifyForm.reset();
     showNotifyState('success');
   } catch {
