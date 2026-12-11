@@ -4,6 +4,7 @@
 
   const key = 'dm-analytics-choice';
   const words = {
+    hi: ['कुकी सेटिंग', 'आपकी गोपनीयता संबंधी पसंद', 'क्या आप हमें यह समझने के लिए ऐनालिटिक्स का उपयोग करने देंगे कि लोग इस साइट पर कैसे आते हैं? यह आपकी इच्छा पर निर्भर है। आप अपनी पसंद यहाँ कभी भी बदल सकते हैं।', 'गोपनीयता और कुकी', 'अनुमति न दें', 'अनुमति दें'],
     en: ['Cookie settings', 'Your privacy choices', 'Allow analytics to help us understand visits to this site? Your choice is optional and can be changed here anytime.', 'Privacy & cookies', 'Reject analytics', 'Allow analytics'],
     bn: ['কুকি সেটিংস', 'আপনার গোপনীয়তার পছন্দ', 'এই সাইটের ভিজিট বুঝতে অ্যানালিটিক্স অনুমোদন করবেন? এটি ঐচ্ছিক; এখানে যেকোনো সময় পছন্দ বদলাতে পারবেন।', 'গোপনীয়তা ও কুকিজ', 'অ্যানালিটিক্স প্রত্যাখ্যান', 'অ্যানালিটিক্স অনুমোদন'],
     es: ['Configurar cookies', 'Tus opciones de privacidad', '¿Permites que usemos analíticas para entender las visitas a este sitio? Es opcional y puedes cambiar tu elección aquí en cualquier momento.', 'Privacidad y cookies', 'Rechazar analíticas', 'Permitir analíticas'],
