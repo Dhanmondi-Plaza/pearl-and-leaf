@@ -184,3 +184,11 @@ body{background:var(--cream)}
   .hero-copy .intro{order:3}
   .hero-copy .actions{order:4;margin:0}
 }
+
+@media(max-width:650px){
+  .header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px}
+  .site-header .brand-logo{grid-column:1;grid-row:1}
+  .site-header .language{grid-column:2;grid-row:1}
+  .site-header nav{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;gap:0 22px;margin:0;border-top:1px solid var(--line)}
+  .site-header nav a:nth-child(n){display:inline-flex;align-items:center;min-height:44px;line-height:1.35}
+}
