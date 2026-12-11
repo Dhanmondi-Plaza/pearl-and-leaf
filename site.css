@@ -147,3 +147,40 @@ html[lang=bn] h1,html[lang=bn] h2{font-family:"Noto Sans Bengali",sans-serif;let
   .actions .button{width:auto}
   .counter-grid{gap:24px}
 }
+
+/* Original menu and photo composition; reference details in DESIGN-SOURCES.md. */
+:root{--cream:#faf3e6;--white:#fffbf3;--ink:#30251d;--muted:#60564a;--line:#d8ccb9}
+body{background:var(--cream)}
+.site-header{background:var(--cream)}
+.hero.wrap{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:clamp(22px,3vw,42px);max-width:1312px}
+.hero-copy{grid-row:1;grid-column:1;display:grid;grid-template-columns:1fr minmax(15rem,.72fr);column-gap:clamp(24px,6vw,84px);align-items:center}
+.hero-copy .eyebrow{grid-column:1/-1;margin:0 0 7px;letter-spacing:.09em}
+.hero-copy h1{grid-column:1;grid-row:2/4;margin:0;line-height:1.05;font-size:clamp(3rem,5.5vw,6rem)}
+.hero-copy h1 br{display:none}
+.hero-copy h1 em::before{content:" "}
+.hero-copy .intro{grid-column:2;line-height:1.5}
+.hero-copy .actions{grid-column:2;margin-top:12px}
+.hero .primary{border-radius:99px;padding-inline:23px}
+.hero-image{grid-column:1;grid-row:2;overflow:hidden;border-radius:clamp(15px,2vw,30px)}
+.hero-image img{height:clamp(310px,38vw,570px);aspect-ratio:auto;border-radius:0;object-position:50% 46%}
+.hero-image figcaption{background:#fff7e7;color:#312b21;border-radius:99px;padding:5px 13px}
+.vision{background:#e8ead7}
+.offer-list li,.offer-list li:first-child{display:block;padding:0;border:0;border-bottom:1px solid #8d987d}
+.offer-list details{padding:0}
+.offer-list summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:58px;font-size:clamp(1.15rem,2vw,1.65rem);line-height:1.3;list-style:none}
+.offer-list summary::-webkit-details-marker{display:none}
+.offer-list summary::after{content:"+";font-family:Arial,sans-serif;font-weight:400;color:#23452e}
+.offer-list details[open] summary::after{content:"−"}
+.offer-list details p{margin:0 30px 16px 0;font-size:1rem;color:#4c5545}
+.offer-list summary:focus-visible{outline:3px solid #986424;outline-offset:3px}
+@media(max-width:650px){
+  .hero.wrap{gap:12px;padding-block:18px 28px}
+  .hero-copy{display:contents}
+  .hero-copy .eyebrow,.hero-copy h1,.hero-copy .intro,.hero-copy .actions,.hero-image{grid-column:1;grid-row:auto}
+  .hero-copy .eyebrow{order:0;margin:0}
+  .hero-copy h1{order:1;font-size:clamp(2.6rem,11vw,4rem)}
+  .hero-image{order:2}
+  .hero-image img{height:clamp(195px,52vw,300px)}
+  .hero-copy .intro{order:3}
+  .hero-copy .actions{order:4;margin:0}
+}

@@ -1,5 +1,8 @@
 const translations = {
   hi: {
+    menuDetail1: 'टैपिओका पर्ल्स वाली दूध की चाय उन पेयों में है जिन पर हम विचार कर रहे हैं।',
+    menuDetail2: 'कॉफ़ी और मौसम के अनुसार बदलने वाले पेय हमारी मेन्यू योजना में हैं।',
+    menuDetail3: 'हम पेय के साथ कुछ मीठे व्यंजन रखने पर विचार कर रहे हैं।',
     formPrivacy: 'हम आपकी जानकारी का उपयोग कैसे करते हैं',
     skip: 'मुख्य सामग्री पर जाएँ',
     parent: 'DM Plaza का हिस्सा · More Together',
@@ -31,6 +34,9 @@ const translations = {
     footerContact: 'संपर्क'
   },
   bn: {
+    menuDetail1: 'ট্যাপিওকা পার্ল দিয়ে দুধ চা আমাদের ভাবনায় থাকা পানীয়গুলোর একটি।',
+    menuDetail2: 'কফি ও মৌসুমি পানীয় আমাদের মেনু পরিকল্পনায় রয়েছে।',
+    menuDetail3: 'পানীয়ের সঙ্গে উপভোগ করার জন্য কয়েকটি মিষ্টি খাবার রাখার কথা ভাবছি।',
     counterCaption: "পরিকল্পিত বাজার কাউন্টারের চিত্র",
     formPrivacy: "আপনার তথ্য কীভাবে ব্যবহার করি",
     skip: 'মূল বিষয়বস্তুতে যান',
@@ -62,6 +68,9 @@ const translations = {
     footerContact: 'যোগাযোগ'
   },
   es: {
+    menuDetail1: 'El té con leche y perlas de tapioca es una de las bebidas que estamos estudiando.',
+    menuDetail2: 'Estamos considerando café y bebidas de temporada para la carta.',
+    menuDetail3: 'Pensamos ofrecer una pequeña selección de dulces para acompañar las bebidas.',
     counterCaption: "Ilustración del mostrador previsto en el mercado",
     formPrivacy: "Cómo usamos tus datos",
     skip: 'Ir al contenido',
@@ -93,6 +102,9 @@ const translations = {
     footerContact: 'Contacto'
   },
   'zh-CN': {
+    menuDetail1: '我们正在考虑的饮品包括加入木薯珍珠的奶茶。',
+    menuDetail2: '咖啡和季节限定饮品也在菜单筹备之中。',
+    menuDetail3: '我们正在考虑几款可以搭配饮品享用的甜点。',
     counterCaption: "市场茶饮柜台构想图",
     formPrivacy: "我们如何使用您的信息",
     skip: '跳至主要内容',
