@@ -4,7 +4,7 @@ module.exports = async function handler(req, res) {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({error: 'Use POST to sign up.'});
   }
-  if (req.headers.origin && req.headers.origin !== `https://${req.headers.host}` && req.headers.origin !== `http://${req.headers.host}`) {
+  if (req.headers.origin !== `https://${req.headers.host}`) {
     return res.status(403).json({error: 'Submit from the Pearl & Leaf website.'});
   }
   if (!req.headers['content-type']?.startsWith('application/json')) {
@@ -16,7 +16,7 @@ module.exports = async function handler(req, res) {
 
   let webhook;
   try {
-    webhook = new URL(process.env.GHL_WEBHOOK_URL);
+    webhook = new URL(process.env.VERCEL_ENV === 'preview' ? process.env.PREVIEW_GHL_WEBHOOK_URL : process.env.GHL_WEBHOOK_URL);
     if (webhook.protocol !== 'https:' || webhook.hostname !== 'services.leadconnectorhq.com') throw new Error('INVALID_WEBHOOK');
   } catch {
     return res.status(503).json({error: 'Signups are temporarily unavailable. Please try again later.'});
@@ -36,7 +36,7 @@ module.exports = async function handler(req, res) {
     const upstream = await fetch(webhook, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({email, source: 'pearl & leaf website', form: 'opening notify', brand: 'pearl & leaf'}),
+      body: JSON.stringify({email, email_consent: 'yes', sms_consent: 'no', source: 'pearl & leaf website', form: 'opening notify', brand: 'pearl & leaf'}),
       redirect: 'error',
       signal: AbortSignal.timeout(10000)
     });

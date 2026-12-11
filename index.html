@@ -91,7 +91,7 @@
         <div>
           <h2 id="contact-title" data-i18n="stayTitle">Opening updates</h2>
         </div>
-        <form class="notify-form" id="notify-form">
+        <form method="post" action="/api/lead" class="notify-form" id="notify-form">
           <label for="pl-email" data-i18n="emailLabel">Email address</label>
           <div class="notify-fields">
             <input id="pl-email" name="email" type="email" autocomplete="email" maxlength="254" required>
