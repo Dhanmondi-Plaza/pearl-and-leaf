@@ -16,8 +16,10 @@ module.exports = async function handler(req, res) {
 
   let webhook;
   try {
-    webhook = new URL(process.env.VERCEL_ENV === 'preview' ? process.env.PREVIEW_GHL_WEBHOOK_URL : process.env.GHL_WEBHOOK_URL);
-    if (webhook.protocol !== 'https:' || webhook.hostname !== 'services.leadconnectorhq.com') throw new Error('INVALID_WEBHOOK');
+    webhook = new URL(process.env.VERCEL_ENV === 'preview'
+    ? process.env.PREVIEW_GHL_WEBHOOK_URL
+    : process.env.VERCEL_ENV === 'production' ? (process.env.GHL_WEBHOOK_URL) : undefined);
+    if (webhook.protocol !== 'https:' || webhook.host !== 'services.leadconnectorhq.com' || webhook.username || webhook.password) throw new Error('INVALID_WEBHOOK');
   } catch {
     return res.status(503).json({error: 'Signups are temporarily unavailable. Please try again later.'});
   }
