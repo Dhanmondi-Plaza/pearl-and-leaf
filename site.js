@@ -182,7 +182,7 @@ notifyForm.addEventListener('submit', async event => {
     const response = await fetch('/api/lead', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({email: document.getElementById('pl-email').value.trim()}),
+      body: JSON.stringify({...Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].map(k=>[k,new URLSearchParams(location.search).get(k)||'']).filter(([,v])=>/^[a-zA-Z0-9_-]{1,64}$/.test(v))),email: document.getElementById('pl-email').value.trim()}),
       signal: delivery.signal
     });
     if (!response.ok) throw new Error('DELIVERY_FAILED');

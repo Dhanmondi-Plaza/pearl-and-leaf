@@ -22,10 +22,11 @@ module.exports = async function handler(req, res) {
     return res.status(503).json({error: 'Signups are temporarily unavailable. Please try again later.'});
   }
 
-  let email;
+  let email,utm;
   try {
     const data = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
     if (!data || typeof data !== 'object' || Array.isArray(data) || JSON.stringify(data).length > 1024) throw new Error('INVALID_BODY');
+    utm=Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].filter(k=>typeof data[k]==='string'&&/^[a-zA-Z0-9_-]{1,64}$/.test(data[k])).map(k=>[k,data[k]]));
     email = typeof data.email === 'string' ? data.email.trim() : '';
     if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('INVALID_EMAIL');
   } catch {
@@ -36,13 +37,23 @@ module.exports = async function handler(req, res) {
     const upstream = await fetch(webhook, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({email, email_consent: 'yes', sms_consent: 'no', source: 'pearl & leaf website', form: 'opening notify', brand: 'pearl & leaf'}),
+      body: JSON.stringify({...utm,email, email_consent: 'yes', sms_consent: 'no', source: 'pearl & leaf website', form: 'opening notify', brand: 'pearl & leaf'}),
       redirect: 'error',
       signal: AbortSignal.timeout(10000)
     });
     if (!upstream.ok) {
       console.error('Pearl & Leaf GHL delivery failed with status', upstream.status);
       return res.status(502).json({error: 'We could not confirm your signup. Please try again later.'});
+    }
+    if(process.env.BIO_RECEIPT_KEY && utm.utm_source && utm.utm_campaign && utm.utm_term){
+      try{
+        const result=await fetch('https://www.dhanmondiplaza.com/api/bio',{
+          method:'POST',redirect:'error',signal:AbortSignal.timeout(2200),
+          headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.BIO_RECEIPT_KEY},
+          body:JSON.stringify({brand:'pearl-and-leaf',platform:utm.utm_source,campaign:utm.utm_campaign,action:utm.utm_term})
+        });
+        if(!result.ok)console.warn('Bio reporting unavailable');
+      }catch{console.warn('Bio reporting unavailable')}
     }
     return res.status(200).json({ok: true});
   } catch (error) {
