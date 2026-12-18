@@ -1,3 +1,17 @@
+window.dmCampaignFields = function () {
+  try {
+    const consent = JSON.parse(localStorage.getItem('dm-analytics-choice'));
+    const age = Date.now() - consent?.at;
+    if (consent?.choice !== 'accepted' || !Number.isFinite(consent.at) || age < 0 || age >= 180 * 86400000) return {};
+    const query = new URLSearchParams(location.search);
+    const tags = {analytics:true};
+    for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) {
+      const value = query.get(key);
+      if (value && /^[a-zA-Z0-9_-]{1,64}$/.test(value)) tags[key] = value;
+    }
+    return tags;
+  } catch { return {}; }
+};
 (() => {
   const id = document.currentScript?.dataset.gaId;
   if (!/^G-[A-Z0-9]+$/.test(id || '')) return;

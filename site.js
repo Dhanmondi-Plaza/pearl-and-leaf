@@ -224,7 +224,7 @@ notifyForm.addEventListener('submit', async event => {
     const response = await fetch('/api/lead', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({email: document.getElementById('pl-email').value.trim()}),
+      body: JSON.stringify({...window.dmCampaignFields?.(),email: document.getElementById('pl-email').value.trim()}),
       signal: delivery.signal
     });
     if (!response.ok || (await response.json()).ok !== true) throw new Error('DELIVERY_FAILED');
