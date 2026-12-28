@@ -1,0 +1,18 @@
+.menu-link{border:1px solid var(--green);border-radius:100px;color:var(--green)}
+.menu-link:hover{background:#e8ead7}
+#vision{scroll-margin-top:60px}
+#vision .section-grid:has(#tasting:not([hidden])){grid-template-columns:0.67fr 1.33fr;gap:clamp(24px,4vw,70px)}
+#vision .offer-list[hidden]{display:none}
+#tasting button{font:inherit;color:var(--green);background:none;border:none;cursor:pointer}
+.flavors{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+#tasting .flavors button{padding:8px 13px;min-height:44px;border-radius:60px;border:1px solid #86947b;font-size:14px}
+#tasting .flavors button[aria-pressed=true]{background:var(--green);color:var(--cream)}
+.flight{border-top:1px solid #9aa48d;margin-bottom:20px}
+#tasting .flight button,.flight p{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:10px 4px;border-bottom:1px solid #b6bfaa;font:clamp(19px,2vw,25px)/1.25 Georgia,serif;min-height:62px;margin:0}
+.flight button:hover{background:#ffffff50}
+.flight button span:last-child{margin-left:auto;font-family:Arial,sans-serif;font-size:25px}
+.flight button[aria-pressed=true] span:last-child{color:#9d4420}
+#tasting small{display:block;margin-top:16px;color:#48513f;font-size:14px}
+.swatch{border-radius:50%;flex:0 0 21px;height:21px;background:var(--tea,#bb8b5b);box-shadow:inset 0 0 0 1px #312b2133}
+.s1{--tea:#c0ac6d}.s2{--tea:#784222}.s3{--tea:#fff8db}.s4{--tea:#df732b}.s5{--tea:#b99cca}.s6{--tea:#9b542c}.s7{--tea:#f2ac17}.s8{--tea:#eab543}.s9{--tea:#e68049}.s10{--tea:#f2bb66}.s12{--tea:#663918}.s13{--tea:#83a15a}
+@media(max-width:760px){#vision .section-grid:has(#tasting:not([hidden])){grid-template-columns:1fr}}
