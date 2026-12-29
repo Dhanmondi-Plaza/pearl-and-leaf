@@ -159,6 +159,9 @@ for(const [lang,headline,explore,intro,visionTitle] of [
  ['es','Una pausa<br><em>para el té.</em>','Explora el vaso ↓','Té de burbujas, café y dulces. Estamos probando recetas para nuestra nueva cafetería en Queens.','Dentro del vaso'],
  ['zh-CN','一杯好茶。<br><em>慢慢享受。</em>','探索杯中细节 ↓','珍珠奶茶、咖啡和甜点。我们正在为皇后区的新店试做配方。','杯中细节']
 ])Object.assign(translations[lang],{headline,explore,intro,visionTitle})
+Object.assign(translations.bn,{headline:'বাবল টি।<br><em>কুইন্সের জন্য।</em>',intro:'আমাদের ক্যাফে খোলার খবর পান।',eyebrow:'শীঘ্রই · জ্যামাইকা, কুইন্স'})
+Object.assign(translations.es,{headline:'Té de burbujas.<br><em>Para Queens.</em>',intro:'Recibe noticias de nuestra apertura en DM Plaza.',eyebrow:'Próximamente · Jamaica, Queens'})
+Object.assign(translations['zh-CN'],{headline:'珍珠奶茶。<br><em>为皇后区调制。</em>',intro:'订阅 DM Plaza 新店开业通知。',eyebrow:'即将开业 · 皇后区牙买加'})
 setLanguage.english = Object.fromEntries(
   [...document.querySelectorAll('[data-i18n], [data-i18n-html]')].map(element => [
     element.dataset.i18n || element.dataset.i18nHtml,
@@ -204,13 +207,32 @@ notifyForm.addEventListener('submit', async event => {
 
 ;(()=>{
 const $=s=>document.querySelector(s), video=$('video'),media=matchMedia('(prefers-reduced-motion: reduce)'),toggle=$('#motion')
-let moving=!media.matches,split=false,inView=false,loaded=false,visible=true,turn=()=>{}
+if(innerWidth>360&&innerWidth<=760)video.poster='motion/119.jpg'
+let manual=false,progress=0;const clamp=x=>Math.max(0,Math.min(1,x));let moving=!media.matches,split=false,inView=false,loaded=false,visible=true,turn=()=>{}
 const words={
  en:['Pause motion','Play motion','Turn left','Turn right','Unpack the cup','Put it together','Drag to turn the milk tea, or separate the layers to see what’s inside.','Ice on top, milk tea in the middle, chewy tapioca pearls at the bottom.'],
  bn:['থামান','চালান','বামে ঘোরান','ডানে ঘোরান','স্তরগুলো দেখুন','আবার জুড়ুন','কাপ ঘোরাতে টানুন অথবা স্তরগুলো আলাদা করে দেখুন।','ওপরে বরফ, মাঝে দুধ চা আর নিচে ট্যাপিওকা পার্ল।'],
  es:['Pausar movimiento','Activar movimiento','Girar a la izquierda','Girar a la derecha','Separar capas','Unir capas','Arrastra para girar el vaso o separa las capas para ver el interior.','Hielo arriba, té con leche en el centro y perlas de tapioca en el fondo.'],
  'zh-CN':['暂停动效','播放动效','向左转','向右转','分层查看','重新组合','拖动旋转杯子，或分层查看杯中配料。','上层冰块，中间奶茶，底部是有嚼劲的珍珠。']
 }
+function recipes(){
+ const w=({
+ en:['Tea','Ice','Sweetness','Black tea','Matcha','Taro','Your mix','Save this mix','Saved on this device'],
+ bn:['চা','বরফ','মিষ্টি','কালো চা','মাচা','তারো','আপনার মিশ্রণ','সংরক্ষণ করুন','এই ডিভাইসে সংরক্ষিত'],
+ es:['Té','Hielo','Dulzor','Té negro','Matcha','Taro','Tu mezcla','Guardar mezcla','Guardado en este dispositivo'],
+ 'zh-CN':['茶底','冰量','甜度','红茶','抹茶','芋头','你的选择','保存配方','已保存在此设备']
+ })[selector.value]
+ ;['tea','ice','sweet'].forEach((id,i)=>$('#'+id+'Label').textContent=w[i])
+ Array.from($('#tea').options).forEach((o,i)=>o.textContent=w[i+3])
+ $('#amount').textContent=$('#sweet').value+'%'
+ $('#mix').textContent=w[6]+' · '+w[3+$('#tea').selectedIndex]+' · '+$('#ice').value+'/8 '+w[1]+' · '+$('#sweet').value+'% '+w[2]
+ $('#saveMix').textContent=w[7]
+ $('#saveMix').onclick=()=>{try{localStorage.setItem('pl-recipe-v1',JSON.stringify([$('#tea').selectedIndex,$('#ice').value,$('#sweet').value]));$('#saveMix').textContent=w[8]}catch{$('#saveMix').textContent='Storage unavailable'}}
+}
+try{let saved=JSON.parse(localStorage.getItem('pl-recipe-v1'));if(saved&&[0,1,2].includes(saved[0])){$('#tea').selectedIndex=saved[0];$('#ice').value=saved[1];$('#sweet').value=saved[2]}}catch{}
+$('.recipes').addEventListener('input',recipes)
+selector.addEventListener('change',recipes)
+recipes()
 function labels(){
  const w=words[selector.value]
  toggle.textContent='';toggle.dataset.state=moving?'playing':'paused';toggle.ariaLabel=w[moving?0:1]
@@ -221,7 +243,7 @@ function labels(){
 }
 function sync(){
  labels()
- if(!moving||!visible||document.hidden)video.pause()
+ if(!moving)video.style.transform='';if(!moving||!visible||document.hidden)video.pause()
  else video.play().catch(()=>{if(visible&&!document.hidden&&video.paused){moving=false;labels()}})
 }
 selector.addEventListener('change',labels)
@@ -234,6 +256,16 @@ function fallback(){
  $('.controls').hidden=true;$('.controls').style.display='none';split=true;labels()
  if($('canvas'))$('canvas').outerHTML='<img src="motion/poster.jpg" alt="">'
 }
+function scrollScene(){
+ if(!moving){video.style.transform='';return}
+ const rect=$('.model').getBoundingClientRect()
+ progress=clamp((innerHeight-rect.top)/(innerHeight*.85))
+ video.style.transform='scale('+(1.08-.08*clamp(scrollY/450))+')'
+ if(!manual&&split!==(progress>.78)){split=progress>.78;labels()}
+}
+addEventListener('scroll',scrollScene,{passive:true})
+media.addEventListener('change',scrollScene)
+scrollScene()
 function init(){
 let drawCup=()=>{}
 try{
@@ -253,38 +285,45 @@ let tea=mesh(cyl(.98,.84,1.97),0xe6a362,0,.04,0)
 mesh(cyl(.98,.97,.12),0xffebc2,0,1.08,0)
 mesh(cyl(1.04,.81,2.84),0xfff9ea,0,-.24,0,cup,{transparent:true,opacity:.15,depthWrite:false})
 for(let [y,x] of [[1.19,1.04],[-1.65,.81]])mesh(new T.TorusGeometry(x,.035,10,64),0xffedcb,0,y,0).rotation.x=Math.PI/2
-let sphere=new T.SphereGeometry(.135,18,12)
+let sphere=new T.SphereGeometry(.13,24,16)
 for(let i=0;i<54;i++){
- let a=i*2.4,rad=i%3===0?.42:.674
- mesh(sphere,0x34130f,rad*Math.sin(a),-1.51+.237*Math.floor(i/18),rad*Math.cos(a),bottom,{roughness:.12})
+ let a=i*2.4,rad=(i%3===0?.42:.674)+.018*Math.sin(i)
+ mesh(sphere,0x34130f,rad*Math.sin(a),-1.51+.237*Math.floor(i/18),rad*Math.cos(a),bottom,{roughness:.29}).scale.setScalar(.92+.08*Math.sin(i*43))
 }
-for(let i=0;i<8;i++){
+const cubes=[];for(let i=0;i<8;i++){
  let a=i*Math.PI/4
- mesh(new T.BoxGeometry(.36,.34,.35),0xfff6dc,.69*Math.cos(a),1.19,.69*Math.sin(a),top,{transparent:true,opacity:.7}).rotation.set(.3,a,.18)
+ mesh(new T.DodecahedronGeometry(.216,0),0xfff6dc,.69*Math.cos(a),1.19,.69*Math.sin(a),top,{transparent:true,opacity:.69}).rotation.set(.3,a,.18*i);cubes.push(top.children.at(-1))
 }
 mesh(cyl(.104,.104,1.38),0x15382f,.26,1.72,0,top).rotation.z=-.25
-let label=document.createElement('canvas');label.width=label.height=512
-let ctx=label.getContext('2d')
-ctx.fillStyle='#fff3d4';ctx.beginPath();ctx.arc(256,256,250,0,7);ctx.fill();ctx.textAlign='center';ctx.fillStyle='#204531';ctx.font='bold 92px Georgia'
-;['Pearl','&','Leaf'].forEach((s,i)=>ctx.fillText(s,256,180+i*104))
-let map=new T.CanvasTexture(label);map.colorSpace=T.SRGBColorSpace
-mesh(new T.CylinderGeometry(.97,.89,1.19,48,1,true,-.67,1.34),0xffffff,0,.04,0,cup,{map,transparent:true,alphaTest:.5})
+const logo=$('.brand-logo img')
+let map=new T.Texture(logo);map.colorSpace=T.SRGBColorSpace;map.needsUpdate=true
+mesh(new T.CylinderGeometry(.974,.92,.8,48,1,true,-.65,1.3),0xfff5df,0,.04,0)
+mesh(new T.CylinderGeometry(.981,.928,.79,48,1,true,-.64,1.28),0xffffff,0,.04,0,cup,{map,transparent:true,alphaTest:.1})
 let last=null,q=0
-c.onpointerdown=e=>{last=e.clientX;c.setPointerCapture(e.pointerId)}
+c.onpointerdown=e=>{manual=true;last=e.clientX;c.setPointerCapture(e.pointerId)}
 c.onpointermove=e=>{if(last!==null){cup.rotation.y+=(e.clientX-last)*.025;last=e.clientX;drawCup(.04)}}
 c.onlostpointercapture=()=>last=null
-turn=by=>{cup.rotation.y+=by;drawCup(.04)}
+turn=by=>{manual=true;cup.rotation.y+=by;drawCup(.04)}
 $('#left').onclick=()=>turn(-.48);$('#right').onclick=()=>turn(.48)
 c.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowLeft'?-.48:.48)}}
-$('#split').onclick=()=>{split=!split;labels();drawCup(.04)}
+$('#split').onclick=()=>{manual=true;split=!split;labels();drawCup(.04)}
 c.addEventListener('webglcontextlost',fallback)
 drawCup=dt=>{
- if(moving&&last===null&&!split)cup.rotation.y+=dt*.45
+ if(moving&&last===null&&!split&&!manual)cup.rotation.y=Math.sin(performance.now()/1600)*.4+(1-progress)*.7
  q=moving?q+((split?1:0)-q)*Math.min(1,dt*6):Number(split)
  top.position.y=q*.59;bottom.position.y=-q*.7;cup.scale.setScalar(.91-.15*q);cup.position.y=-.28
+ cam.position.z=moving?10.6+progress*1.4:12
+ cam.lookAt(0,.2,0)
  r.render(scene,cam)
 }
 
+function flavor(){
+ tea.material.color.set([0xd79959,0x9aba62,0xc09bd4][$('#tea').selectedIndex]).lerp(new T.Color(0xffe7ad),Number($('#sweet').value)/350)
+ cubes.forEach((m,i)=>m.visible=(i*3)%8<Number($('#ice').value))
+ drawCup(.04)
+}
+$('.recipes').addEventListener('input',flavor);flavor()
+$('.recipes').addEventListener('input',()=>{manual=true;split=true;labels();drawCup(.04)})
 let then=0
 function loop(t){
  requestAnimationFrame(loop)
@@ -300,3 +339,4 @@ new IntersectionObserver(([e])=>{
  const s=document.createElement('script');s.src='motion/three.js';s.onload=init;s.onerror=fallback;document.head.append(s)
 },{rootMargin:'200px'}).observe($('.model'))
 })()
+
