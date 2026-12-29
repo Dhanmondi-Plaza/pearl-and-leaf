@@ -296,9 +296,11 @@ const cubes=[];for(let i=0;i<8;i++){
 }
 mesh(cyl(.104,.104,1.38),0x15382f,.26,1.72,0,top).rotation.z=-.25
 const logo=$('.brand-logo img')
-let map=new T.Texture(logo);map.colorSpace=T.SRGBColorSpace;map.needsUpdate=true
-mesh(new T.CylinderGeometry(.974,.92,.8,48,1,true,-.65,1.3),0xfff5df,0,.04,0)
-mesh(new T.CylinderGeometry(.981,.928,.79,48,1,true,-.64,1.28),0xffffff,0,.04,0,cup,{map,transparent:true,alphaTest:.1})
+const decal=document.createElement('canvas');decal.width=614;decal.height=409
+const ink=decal.getContext('2d');ink.fillStyle='#fff5df';ink.fillRect(0,0,614,409)
+ink.drawImage(logo,0,0,614,409)
+let map=new T.CanvasTexture(decal);map.colorSpace=T.SRGBColorSpace
+mesh(new T.CylinderGeometry(.981,.928,.79,48,1,true,-.64,1.28),0xffffff,0,.04,0,cup,{map,roughness:.65,clearcoat:0})
 let last=null,q=0
 c.onpointerdown=e=>{manual=true;last=e.clientX;c.setPointerCapture(e.pointerId)}
 c.onpointermove=e=>{if(last!==null){cup.rotation.y+=(e.clientX-last)*.025;last=e.clientX;drawCup(.04)}}
