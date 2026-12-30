@@ -1,0 +1,24 @@
+name: Pearl and Leaf previews
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          git worktree add --detach "$RUNNER_TEMP/before" "${{ github.event.pull_request.base.sha }}"
+          pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+          python .github/pl-preview.py "$RUNNER_TEMP/before"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pearl-comparison
+          path: comparison/*.jpg
+          retention-days: 5
